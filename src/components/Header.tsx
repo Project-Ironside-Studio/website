@@ -9,7 +9,7 @@ const navLinks = [
   { label: "Games", href: "/#games" },
   { label: "Studio", href: "/studio" },
   { label: "News", href: "/news" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Header() {

@@ -50,7 +50,7 @@ export default function GameCard({
         video.pause();
         video.currentTime = 0;
       }}
-      className="group relative flex aspect-[16/9] w-full overflow-hidden border border-border transition-colors duration-300 hover:border-accent-secondary/50 sm:aspect-[21/9]"
+      className="group relative flex min-h-[420px] w-full overflow-hidden border border-border transition-colors duration-300 hover:border-accent-secondary/50 sm:aspect-[21/9] sm:min-h-0"
     >
       <div className="absolute inset-0" style={{ background: gradient }} />
       <div
