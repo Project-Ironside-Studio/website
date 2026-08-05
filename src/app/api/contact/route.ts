@@ -5,9 +5,16 @@ const FROM_ADDRESS = "Project Ironside <noreply@projectironside.com>";
 
 export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  const debug = {
+    isUndefined: apiKey === undefined,
+    rawLength: apiKey?.length ?? 0,
+    trimmedLength: apiKey?.trim().length ?? 0,
+    startsWithRe: apiKey?.trim().startsWith("re_") ?? false,
+  };
+
+  if (!apiKey || !apiKey.trim()) {
     return Response.json(
-      { error: "Email is not configured yet." },
+      { error: "Email is not configured yet.", debug },
       { status: 500 }
     );
   }
@@ -35,7 +42,10 @@ export async function POST(request: Request) {
   });
 
   if (error) {
-    return Response.json({ error: "Failed to send message." }, { status: 502 });
+    return Response.json(
+      { error: "Failed to send message.", debug: { ...debug, resendError: error.message } },
+      { status: 502 }
+    );
   }
 
   return Response.json({ ok: true });
