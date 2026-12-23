@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Footer() {
   return (
@@ -27,6 +28,9 @@ export default function Footer() {
           >
             Contact@projectironside.com
           </a>
+          <Link href="/press" className="transition-colors hover:text-foreground">
+            Press kit
+          </Link>
           <p>© {new Date().getFullYear()} Project Ironside. All rights reserved.</p>
         </div>
       </div>
