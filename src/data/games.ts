@@ -9,6 +9,8 @@ export type Game = {
   tags: string[];
   gradient: string;
   videoUrl?: string;
+  features?: { text: string; status: "In development" | "Planned" }[];
+  pressKit?: boolean;
 };
 
 export const games: Game[] = [
@@ -51,6 +53,29 @@ export const games: Game[] = [
       "Player choices shape the future of the realm",
       "Built in Unreal Engine 5",
     ],
+    features: [
+      {
+        text: "A hand-built medieval settlement to restore, expand and govern",
+        status: "In development",
+      },
+      {
+        text: "Third-person exploration: walk Ashfall's streets and meet its people",
+        status: "In development",
+      },
+      {
+        text: "Three leadership paths, Fear, Love and Shadow, with consequences that reshape your town",
+        status: "Planned",
+      },
+      {
+        text: "Advisors, townsfolk and events that react to how you rule",
+        status: "Planned",
+      },
+      {
+        text: "A main questline building to a confrontation with the Ash Wyrm",
+        status: "Planned",
+      },
+    ],
+    pressKit: true,
     tags: ["Unreal Engine 5", "RPG", "Settlement Building"],
     gradient: "linear-gradient(135deg, #171216 0%, #0f0d10 45%, #09090b 100%)",
   },

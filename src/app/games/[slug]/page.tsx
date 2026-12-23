@@ -111,6 +111,52 @@ export default async function GamePage({
             </ul>
           </div>
         </div>
+        {game.features && (
+          <div className="mt-16 border-t border-border pt-12">
+            <h2 className="text-xs uppercase tracking-[0.3em] text-accent-secondary">
+              Key Features
+            </h2>
+            <ul className="mt-6 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+              {game.features.map((feature) => (
+                <li
+                  key={feature.text}
+                  className="flex items-start justify-between gap-4 border-t border-border py-4"
+                >
+                  <span className="text-sm leading-relaxed text-foreground-muted">
+                    {feature.text}
+                  </span>
+                  <span
+                    className={`shrink-0 border px-2 py-0.5 text-[10px] uppercase tracking-[0.15em] ${
+                      feature.status === "Planned"
+                        ? "border-border text-foreground-muted"
+                        : "border-accent text-accent"
+                    }`}
+                  >
+                    {feature.status}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {game.pressKit && (
+          <div className="mt-16 border-t border-border pt-12">
+            <h2 className="text-xs uppercase tracking-[0.3em] text-accent-secondary">
+              Screenshots and Trailer
+            </h2>
+            <p className="mt-4 text-sm text-foreground-muted">
+              Coming soon. Writing about the game?{" "}
+              <Link
+                href="/press"
+                className="text-accent-secondary transition-colors hover:text-accent-secondary-hover"
+              >
+                Visit the press kit
+              </Link>
+              .
+            </p>
+          </div>
+        )}
       </div>
     </main>
   );
